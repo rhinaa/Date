@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffe9f1">
+  <title>A Question For You 💖</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d97094' d='M16 28S3 19 3 11.5C3 7 6.5 4 10.5 4c2.5 0 4.5 1.3 5.5 3.2C17 5.3 19 4 21.5 4 25.5 4 29 7 29 11.5 29 19 16 28 16 28z'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/twemoji@14.0.2/dist/twemoji.min.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <main class="app">
+    <div class="card">
+      <div class="pages">
+
+        <section id="page-ask" class="page is-active" data-page="ask" aria-label="Opening question">
+          <span class="page__emoji" aria-hidden="true">💌</span>
+          <p class="page__eyebrow">A little question for you</p>
+          <h1>Will you go on a date with me? <span aria-hidden="true">🥺💖</span></h1>
+          <p class="page__subtitle">Say yes and let's make a sweet little memory together.</p>
+          <div class="actions">
+            <button type="button" id="yes-button" class="btn btn--yes">Yes 💕</button>
+            <button type="button" id="no-button" class="btn btn--no">No 😢</button>
+          </div>
+        </section>
+
+        <section id="page-place" class="page" data-page="place" aria-label="Choose a place" aria-hidden="true">
+          <span class="page__emoji" aria-hidden="true">📍</span>
+          <p class="page__eyebrow">Chapter two</p>
+          <h1>Pick our date spot <span aria-hidden="true">✨</span></h1>
+          <p class="page__subtitle">Two sweet options, one lovely afternoon.</p>
+          <div id="place-choices" class="place-choices">
+            <button type="button" class="choice-card" data-place="Movies 🎬🍿" aria-label="Movies 🎬🍿">
+              <span class="choice-card__emoji" aria-hidden="true">🎬🍿</span>
+              <span class="choice-card__title">Movies</span>
+            </button>
+            <button type="button" class="choice-card" data-place="Ice Cream 🍦🍓" aria-label="Ice Cream 🍦🍓">
+              <span class="choice-card__emoji" aria-hidden="true">🍦🍓</span>
+              <span class="choice-card__title">Ice Cream</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="page-transition" class="page" data-page="transition" aria-label="Perfect choice" aria-hidden="true">
+          <div class="floating-hearts" aria-hidden="true">
+            <span>💗</span>
+            <span>💕</span>
+            <span>💖</span>
+            <span>💞</span>
+            <span>💗</span>
+            <span>💕</span>
+          </div>
+          <span class="page__emoji page__emoji--pulse" aria-hidden="true">💖</span>
+          <p class="page__eyebrow">A perfect choice</p>
+          <h1>Perfect! <span aria-hidden="true">💖✨</span></h1>
+          <p class="page__subtitle">Now let's find the perfect moment...</p>
+        </section>
+
+        <section id="page-datetime" class="page" data-page="datetime" aria-label="Choose a date and time" aria-hidden="true">
+          <span class="page__emoji" aria-hidden="true">📅⏰</span>
+          <p class="page__eyebrow">Chapter three</p>
+          <h1>When should I pick you up? <span aria-hidden="true">📅⏰</span></h1>
+          <p class="page__subtitle">Pick a day and a time, and I'll be there with a smile.</p>
+          <form id="datetime-form" class="date-form" novalidate>
+            <div class="form-field">
+              <label for="date-input">Date</label>
+              <input type="date" id="date-input" name="date" class="input" required aria-describedby="datetime-hint">
+            </div>
+            <div class="form-field">
+              <label for="time-input">Pickup time</label>
+              <input type="time" id="time-input" name="time" class="input" required aria-describedby="datetime-hint">
+            </div>
+            <p id="datetime-hint" class="form-hint" role="alert" aria-live="polite" hidden>
+              Please pick both a date and a time first. 💕
+            </p>
+            <button type="submit" class="btn btn--yes btn--wide">Set our date 💖</button>
+          </form>
+        </section>
+
+        <section id="page-final" class="page" data-page="final" aria-label="Date confirmation" aria-hidden="true">
+          <div class="floating-hearts floating-hearts--celebration" aria-hidden="true">
+            <span>✨</span>
+            <span>💖</span>
+            <span>✨</span>
+            <span>💕</span>
+            <span>✨</span>
+            <span>💖</span>
+          </div>
+          <span class="page__emoji page__emoji--pulse" aria-hidden="true">🎉</span>
+          <p class="page__eyebrow">It's a date</p>
+          <h1>Perfect, see you! <span aria-hidden="true">🥰🎉</span></h1>
+          <p class="page__subtitle">I'll be counting down the days.</p>
+          <div class="ticket" id="date-ticket" aria-label="Date ticket">
+            <div class="ticket__header">
+              <span class="ticket__label">Date Ticket</span>
+              <span class="ticket__number">#01</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__key">Place</span>
+              <span id="ticket-place" class="ticket__value">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__key">Date</span>
+              <span id="ticket-date" class="ticket__value">—</span>
+            </div>
+            <div class="ticket__row">
+              <span class="ticket__key">Pickup</span>
+              <span id="ticket-time" class="ticket__value">—</span>
+            </div>
+            <p class="ticket__note">Made with love 💌</p>
+          </div>
+          <button type="button" id="copy-details" class="btn btn--copy">Copy Date Details 📋</button>
+        </section>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>
